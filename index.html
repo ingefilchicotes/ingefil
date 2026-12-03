@@ -7,6 +7,23 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+  <!-- Event snippet for Contacto conversion page
+In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+<script>
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18592447800/JQXXCMm-zMQdELj6yKFF',
+      'event_callback': callback
+  });
+  return false;
+}
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="INGEFIL fabrica chicotes de embrague, aceleración y regreso a medida para motocicletas de alta cilindrada. Cuautitlán Izcalli, México. Envíos nacionales.">
@@ -214,7 +231,7 @@ section.block{padding-block:4.5rem}
       <a class="link" href="#productos">Productos</a>
       <a class="link" href="#garantia">Garantía</a>
       <a class="link" href="#comprar">Cómo comprar</a>
-      <a class="btn btn-flame" href="https://wa.me/525518664564?text=Hola%2C%20quiero%20cotizar%20un%20producto%20INGEFIL." target="_blank" rel="noopener">WhatsApp</a>
+      <a onclick="gtag_report_conversion();" class="btn btn-flame" href="https://wa.me/525518664564?text=Hola%2C%20quiero%20cotizar%20un%20producto%20INGEFIL." target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </div>
 </header>
